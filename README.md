@@ -1,4 +1,8 @@
-# 🚀 B2B Lead Generator — $1.5/1k Leads
+<p align="center"><img src="docs/assets/banner.svg" alt="B2B Lead Generator" width="100%"></p>
+
+<h1 align="center">B2B Lead Generator</h1>
+
+> Live on Apify as [opility/b2b-leads-scraper](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones). Pricing and usage figures below are as published on the Actor page; verify current terms there.
 
 [🎯 Quick Facts](#section-1) · [📋 What It Does](#section-2) · [🏢 Supported Business Categories](#section-3) · [📥 Input Configuration](#section-4)
 
