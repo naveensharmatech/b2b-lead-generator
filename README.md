@@ -1,43 +1,88 @@
-# 🚀 B2B Leads Scraper ✅ $1.5/1k Leads ✅ Emails & Phones
+<p align="center"><img src="docs/assets/banner.svg" alt="B2B Lead Generator" width="100%"></p>
 
-[![Apify Actor](https://img.shields.io/badge/Apify-Actor-orange?logo=apify)](https://apify.com/store)
-[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/licenses/ISC)
-[![Node.js](https://img.shields.io/badge/Node.js-v20-green?logo=node.js)](https://nodejs.org)
+<h1 align="center">B2B Lead Generator</h1>
 
-$1.5/1k Leads — Scrape B2B leads with verified decision-maker Emails, Phone Numbers, & Socials across Google Maps & Directories. High-speed alternative to Apollo, ZoomInfo, & Lusha!
+> Live on Apify as [opility/b2b-leads-scraper](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones). Pricing and usage figures below are as published on the Actor page; verify current terms there.
+
+[🎯 Quick Facts](#section-1) · [📋 What It Does](#section-2) · [🏢 Supported Business Categories](#section-3) · [📥 Input Configuration](#section-4)
+
+### 🗺️ Visual overview
+
+A visual guide to the project and the documentation below.
+
+```mermaid
+flowchart LR
+  A["Category and location"] --> B["Discover businesses"]
+  B --> C["Extract public contacts"]
+  C --> D["Deduplicate"]
+  D --> E["Structured lead output"]
+  classDef input fill:#DBEAFE,stroke:#2563EB,color:#172554
+  classDef process fill:#FFF0DB,stroke:#FF6B35,color:#431407
+  classDef output fill:#DCFCE7,stroke:#16A34A,color:#14532D
+  class A input
+  class B,C,D process
+  class E output
+```
 
 ---
 
-## 🌟 Key Features
 
-* **Multi-Category Scraping**: Input multiple target business categories (e.g. `Home Care Agencies`, `Medical Clinics`, `Dental Practice`, `IT Consultants`).
-* **Geographic Targeting**: Filter target location by city, state, or country (e.g. `New York, NY`, `London, UK`, `Tel Aviv`).
-* **Deep Email & Social Extraction**: Crawls business domain pages to locate decision-maker contact emails (`info@`, `contact@`, `sales@`, `owner@`) and social profiles.
-* **Apify Proxy Support**: Integrates seamlessly with Apify Proxies to bypass anti-scraping blocks and IP rate limits.
-* **Structured Export**: Download leads in **JSON**, **CSV**, **Excel**, **XML**, or **HTML** formats directly from Apify Console or API.
+[![Apify Actor](https://img.shields.io/badge/Apify-Actor-orange?style=for-the-badge&logo=apify)](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones)
+[![Status](https://img.shields.io/badge/Status-Live%20%26%20Production-brightgreen?style=for-the-badge)](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones)
+[![Node.js](https://img.shields.io/badge/Node.js-v20-green?style=for-the-badge&logo=node.js)](https://nodejs.org)
+
+**B2B lead extraction Actor: publicly listed business contacts, phone numbers, and social profiles in structured output. See the Actor page for current pricing and terms.**
 
 ---
+
+<a id="section-1"></a>
+
+## 🎯 Quick Facts
+
+- 💰 **Price:** see the [Actor page](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones) for current pricing (figures previously shown here conflicted and were removed pending confirmation)
+- 📧 **Deep Email Extraction:** info@, contact@, sales@, owner@ addresses
+- 🌐 **Web Scraping:** Google Maps + business directories
+- 📱 **Social Profiles:** LinkedIn, Facebook, Instagram, Twitter
+- 🧹 **Deduplication:** Automatic duplicate filtering
+- ✅ **Automation:** scheduled or on-demand Actor runs
+
+---
+
+<a id="section-2"></a>
+
+## 📋 What It Does
+
+✅ **Multi-Category Scraping** — Target specific business types  
+✅ **Geographic Filtering** — City, state, or country targeting  
+✅ **Email Discovery** — Extract publicly listed business emails (e.g. info@, contact@, sales@) from websites  
+✅ **Social Link Extraction** — LinkedIn, Facebook, Instagram profiles  
+✅ **Duplicate Removal** — Clean, deduplicated lead lists  
+✅ **Structured Export** — JSON, CSV, Excel, XML formats  
+✅ **Proxy Support** — Apify proxies included for reliability  
+
+---
+
+<a id="section-3"></a>
+
+## 🏢 Supported Business Categories
+
+Home Care Agencies • Medical Clinics • Dental Practices • IT Consultants • Legal Services • Real Estate • Accounting • Marketing Agencies • Plumbing • HVAC • Electricians • Construction • Fitness Studios • Beauty Salons • Restaurants • E-commerce
+
+---
+
+<a id="section-4"></a>
 
 ## 📥 Input Configuration
-
-| Parameter | Type | Required | Default | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `searchTerms` | Array | **Yes** | `["Home Care Agencies", "Healthcare Clinics"]` | List of target business keywords or categories. |
-| `location` | String | **Yes** | `"New York, NY"` | Target city, region, or country. |
-| `maxResults` | Integer | No | `100` | Maximum total leads to extract per run. |
-| `extractEmails` | Boolean | No | `true` | Deep scan business websites to extract contact emails & social links. |
-| `proxyConfiguration` | Object | No | `{ "useApifyProxy": true }` | Apify Proxy configuration. |
-
-### Example Input JSON
 
 ```json
 {
   "searchTerms": [
     "Home Care Agencies",
-    "Medical Clinics"
+    "Medical Clinics",
+    "Dental Practice"
   ],
   "location": "New York, NY",
-  "maxResults": 50,
+  "maxResults": 100,
   "extractEmails": true,
   "proxyConfiguration": {
     "useApifyProxy": true
@@ -47,16 +92,15 @@ $1.5/1k Leads — Scrape B2B leads with verified decision-maker Emails, Phone Nu
 
 ---
 
-## 📤 Output Format Example
+## 📤 Output Example
 
-Each lead item generated by the Actor contains the following structured fields:
+*Synthetic example data, shown to illustrate the output shape — not real leads.*
 
 ```json
 {
   "title": "CareGivers Home Health Agency",
   "category": "Home Care Agencies",
   "location": "New York, NY",
-  "snippet": "Providing premium home care services in New York. Call (212) 555-0199...",
   "website": "https://www.caregiversexample.com",
   "phone": "(212) 555-0199",
   "email": "contact@caregiversexample.com",
@@ -65,41 +109,47 @@ Each lead item generated by the Actor contains the following structured fields:
     "info@caregiversexample.com"
   ],
   "socialLinks": {
-    "linkedin": "https://www.linkedin.com/company/caregivers-home-health",
+    "linkedin": "https://www.linkedin.com/company/caregivers",
     "facebook": "https://www.facebook.com/caregiversny",
-    "twitter": null,
-    "instagram": null
+    "instagram": "https://instagram.com/caregiversny"
   },
-  "scrapedAt": "2026-08-01T23:00:00.000Z",
-  "source": "Opility B2B Engine"
+  "scrapedAt": "2026-10-03T12:00:00.000Z"
 }
 ```
 
 ---
 
-## 🛠️ Local Development & Testing
+## 📊 Performance
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/Opility/b2b-lead-generator.git
-   cd b2b-lead-generator
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Run locally using Apify CLI**:
-   ```bash
-   npx apify-cli run
-   ```
+Performance and usage figures are not published here until they can be evidenced; see the Actor page for current terms.
 
 ---
 
-## 🏢 Developed & Maintained By
+## 💼 Built by Naveen Sharma
 
-**Opility**  
-*Empowering Businesses with B2B Lead Automation & Micro-SaaS Engines.*  
-🌐 Website: [opility.com](https://opility.com)  
-📧 Inquiry: `support@opility.com`
+**AI Automation & Integration Engineer | SaaS Implementation Specialist**
+
+- Apify Actor author (this and the Shopify Store Lead Extractor)
+- AI automation, SaaS implementation, and QA background — see [naveensharma.net](https://naveensharma.net/)
+
+**Open to:** suitable full-time AI automation / integration / SaaS implementation roles, and related projects
+
+---
+
+## 🔗 Live Service
+
+**[Run on Apify Store](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones)**
+
+---
+
+## ⚖️ Responsible use
+
+Use extracted data only where you have a lawful basis, respect the source
+sites' terms and robots directives, and honour opt-outs. Publicly listed
+business contact details are not consent to spam.
+
+---
+
+## 📄 License
+
+ISC License
