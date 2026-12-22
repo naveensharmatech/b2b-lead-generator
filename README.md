@@ -1,87 +1,38 @@
-<p align="center"><img src="docs/assets/banner.svg" alt="B2B Lead Generator" width="100%"></p>
+# B2B Lead Generator
 
-<h1 align="center">B2B Lead Generator</h1>
+A Node.js Apify Actor that searches the web for businesses using supplied search terms and a location, then writes structured research records to an Apify Dataset.
 
-> Live on Apify as [opility/b2b-leads-scraper](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones). Pricing and usage figures below are as published on the Actor page; verify current terms there.
+[Live Apify Actor](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones) · [Opility](https://opility.com/) · [Naveen Sharma](https://naveensharma.net/)
 
-[🎯 Quick Facts](#section-1) · [📋 What It Does](#section-2) · [🏢 Supported Business Categories](#section-3) · [📥 Input Configuration](#section-4)
+## What it currently does
 
-### 🗺️ Visual overview
+- Builds DuckDuckGo HTML search queries from each supplied business search term and location.
+- Parses search-result titles, snippets, destination URLs, and phone-like text where present.
+- Deduplicates results by destination URL.
+- When `extractEmails` is enabled, requests each result URL and extracts email-like strings and links to LinkedIn, Facebook, X/Twitter, and Instagram.
+- Writes records to the default Apify Dataset.
 
-A visual guide to the project and the documentation below.
+**Important limitations:** this implementation does not use Google Maps, does not identify or verify decision-makers, and does not validate phone numbers, email ownership, or deliverability. It makes one optional request to each result URL; it does not crawl a full website. Search results and extracted fields may be incomplete or inaccurate. Review records and applicable site terms before use.
 
-```mermaid
-flowchart LR
-  A["Category and location"] --> B["Discover businesses"]
-  B --> C["Extract public contacts"]
-  C --> D["Deduplicate"]
-  D --> E["Structured lead output"]
-  classDef input fill:#DBEAFE,stroke:#2563EB,color:#172554
-  classDef process fill:#FFF0DB,stroke:#FF6B35,color:#431407
-  classDef output fill:#DCFCE7,stroke:#16A34A,color:#14532D
-  class A input
-  class B,C,D process
-  class E output
+## Quick start
+
+Use the [Apify Store listing](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones) to run the hosted Actor. Current pricing and billing terms are maintained on that listing and may change.
+
+For local development:
+
+```bash
+npm install
+npm test
 ```
 
----
+The test script currently runs a JavaScript syntax check on `src/main.js`; it is not an end-to-end scrape test.
 
-
-[![Apify Actor](https://img.shields.io/badge/Apify-Actor-orange?style=for-the-badge&logo=apify)](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones)
-[![Status](https://img.shields.io/badge/Status-Live%20%26%20Production-brightgreen?style=for-the-badge)](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones)
-[![Node.js](https://img.shields.io/badge/Node.js-v20-green?style=for-the-badge&logo=node.js)](https://nodejs.org)
-
-**B2B lead extraction Actor: publicly listed business contacts, phone numbers, and social profiles in structured output. See the Actor page for current pricing and terms.**
-
----
-
-<a id="section-1"></a>
-
-## 🎯 Quick Facts
-
-- 💰 **Price:** see the [Actor page](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones) for current pricing (figures previously shown here conflicted and were removed pending confirmation)
-- 📧 **Deep Email Extraction:** info@, contact@, sales@, owner@ addresses
-- 🌐 **Web Scraping:** Google Maps + business directories
-- 📱 **Social Profiles:** LinkedIn, Facebook, Instagram, Twitter
-- 🧹 **Deduplication:** Automatic duplicate filtering
-- ✅ **Automation:** scheduled or on-demand Actor runs
-
----
-
-<a id="section-2"></a>
-
-## 📋 What It Does
-
-✅ **Multi-Category Scraping** — Target specific business types  
-✅ **Geographic Filtering** — City, state, or country targeting  
-✅ **Email Discovery** — Extract publicly listed business emails (e.g. info@, contact@, sales@) from websites  
-✅ **Social Link Extraction** — LinkedIn, Facebook, Instagram profiles  
-✅ **Duplicate Removal** — Clean, deduplicated lead lists  
-✅ **Structured Export** — JSON, CSV, Excel, XML formats  
-✅ **Proxy Support** — Apify proxies included for reliability  
-
----
-
-<a id="section-3"></a>
-
-## 🏢 Supported Business Categories
-
-Home Care Agencies • Medical Clinics • Dental Practices • IT Consultants • Legal Services • Real Estate • Accounting • Marketing Agencies • Plumbing • HVAC • Electricians • Construction • Fitness Studios • Beauty Salons • Restaurants • E-commerce
-
----
-
-<a id="section-4"></a>
-
-## 📥 Input Configuration
+Example input:
 
 ```json
 {
-  "searchTerms": [
-    "Home Care Agencies",
-    "Medical Clinics",
-    "Dental Practice"
-  ],
-  "location": "New York, NY",
+  "searchTerms": ["Dental Practices", "IT Services"],
+  "location": "Austin, TX",
   "maxResults": 100,
   "extractEmails": true,
   "proxyConfiguration": {
@@ -90,66 +41,28 @@ Home Care Agencies • Medical Clinics • Dental Practices • IT Consultants �
 }
 ```
 
----
+## Output
 
-## 📤 Output Example
+Each record can include the search-result title, search term, requested location, snippet, destination URL, a phone-like value parsed from the snippet, extracted email-like strings, supported social links, and a timestamp. A phone-like value is not verified, and an extracted email is not validated for ownership or deliverability.
 
-*Synthetic example data, shown to illustrate the output shape — not real leads.*
+## Technology
 
-```json
-{
-  "title": "CareGivers Home Health Agency",
-  "category": "Home Care Agencies",
-  "location": "New York, NY",
-  "website": "https://www.caregiversexample.com",
-  "phone": "(212) 555-0199",
-  "email": "contact@caregiversexample.com",
-  "allEmails": [
-    "contact@caregiversexample.com",
-    "info@caregiversexample.com"
-  ],
-  "socialLinks": {
-    "linkedin": "https://www.linkedin.com/company/caregivers",
-    "facebook": "https://www.facebook.com/caregiversny",
-    "instagram": "https://instagram.com/caregiversny"
-  },
-  "scrapedAt": "2026-10-03T12:00:00.000Z"
-}
-```
+Apify SDK · Crawlee `CheerioCrawler` · Node.js · JavaScript ES modules · Cheerio · `got-scraping`
 
----
+## Documentation
 
-## 📊 Performance
+- [Architecture and crawling strategy](docs/ARCHITECTURE.md)
+- [Input and output reference](docs/API-REFERENCE.md)
+- [Setup and Apify deployment](docs/SETUP.md)
+- [Business category examples](docs/CATEGORIES.md)
+- [Performance measurement guidance](docs/PERFORMANCE.md)
+- [Use cases](examples/use-cases.md)
+- [Synthetic input and output examples](examples/)
 
-Performance and usage figures are not published here until they can be evidenced; see the Actor page for current terms.
+## Responsible use
 
----
+Use only where permitted by applicable law, source-site terms, and platform policies. Publicly visible business contact information is not consent to unsolicited marketing. Apply appropriate review, suppression, and opt-out processes before outreach.
 
-## 💼 Built by Naveen Sharma
+## License
 
-**AI Automation & Integration Engineer | SaaS Implementation Specialist**
-
-- Apify Actor author (this and the Shopify Store Lead Extractor)
-- AI automation, SaaS implementation, and QA background — see [naveensharma.net](https://naveensharma.net/)
-
-**Open to:** suitable full-time AI automation / integration / SaaS implementation roles, and related projects
-
----
-
-## 🔗 Live Service
-
-**[Run on Apify Store](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones)**
-
----
-
-## ⚖️ Responsible use
-
-Use extracted data only where you have a lawful basis, respect the source
-sites' terms and robots directives, and honour opt-outs. Publicly listed
-business contact details are not consent to spam.
-
----
-
-## 📄 License
-
-ISC License
+The package metadata declares ISC. No `LICENSE` file is currently present in this repository; the license status should be reviewed before redistribution.

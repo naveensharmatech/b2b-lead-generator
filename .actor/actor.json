@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "opility-b2b-lead-generator",
-  "title": "🚀 B2B Leads Scraper ✅ $1.5/1k Leads ✅ Emails & Phones",
-  "description": "$1.5/1k Leads — Scrape B2B leads with verified decision-maker Emails, Phone Numbers, & Socials across Google Maps & Directories. High-speed alternative to Apollo, ZoomInfo, & Lusha!",
+  "title": "B2B Business Discovery and Contact Extraction",
+  "description": "Search for businesses by keyword and location, collect publicly surfaced result details, and optionally extract email-like strings and social profile links from result pages. Review output before use; contact details are not verified.",
   "version": "1.0.0",
   "meta": {
     "templateId": "project_cheerio_crawler_javascript"
@@ -21,26 +21,27 @@
             "fields": [
               "title",
               "category",
+              "location",
               "phone",
               "email",
+              "allEmails",
               "website",
-              "address",
-              "rating",
-              "reviewsCount",
-              "socialLinks"
+              "socialLinks",
+              "scrapedAt"
             ]
           },
           "display": {
             "component": "table",
             "properties": {
-              "title": { "label": "Company Name" },
-              "category": { "label": "Category" },
-              "phone": { "label": "Phone Number" },
-              "email": { "label": "Email Address" },
-              "website": { "label": "Website" },
-              "address": { "label": "Address" },
-              "rating": { "label": "Rating" },
-              "reviewsCount": { "label": "Reviews" }
+              "title": { "label": "Search Result Title" },
+              "category": { "label": "Search Term" },
+              "location": { "label": "Requested Location" },
+              "phone": { "label": "Phone-like Text" },
+              "email": { "label": "Email-like Text" },
+              "allEmails": { "label": "All Email-like Strings" },
+              "website": { "label": "Result URL" },
+              "socialLinks": { "label": "Social Links" },
+              "scrapedAt": { "label": "Record Created" }
             }
           }
         }
