@@ -2,7 +2,7 @@
 
 ## Run on Apify
 
-1. Open the [B2B Leads Scraper Actor](https://apify.com/opility/b2b-leads-scraper) in Apify Store and sign in.
+1. Open the [B2B Leads Scraper Actor](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones) in Apify Store and sign in.
 2. Configure at least one search term and a location. Review the [input reference](API-REFERENCE.md).
 3. Configure proxy access if needed, then start a run.
 4. Review the dataset output and download JSON, CSV, Excel, XML, or HTML from the Apify Console as appropriate.
