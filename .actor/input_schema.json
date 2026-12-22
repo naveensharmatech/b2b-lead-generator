@@ -34,13 +34,13 @@
     "extractEmails": {
       "title": "Deep Scan Websites for Emails & Socials",
       "type": "boolean",
-      "description": "Perform deep web crawling on company websites to extract verified emails & social profiles.",
+      "description": "Request each result URL once to collect email-like strings and supported social profile links; values are not verified.",
       "default": true
     },
     "proxyConfiguration": {
       "title": "Proxy Configuration",
       "type": "object",
-      "description": "Apify Proxy options to prevent IP rate limits and anti-scraping blocks.",
+      "description": "Apify Proxy configuration for requests; proxy use does not guarantee access or prevent blocking.",
       "editor": "proxy",
       "default": {
         "useApifyProxy": true
