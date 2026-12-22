@@ -1,12 +1,8 @@
 # Performance and optimization
 
-## Reported figures
+## Measurement status
 
-The project reports **1,500+ leads processed** and **100% automation**. These are project-reported figures. This repository does not include timestamped Actor run logs or a reproducible benchmark dataset with which to independently verify throughput, contact coverage, or completion rate.
-
-The 100% figure refers to the automated Actor workflow and should not be interpreted as 100% successful records, complete contact details, verified data, or successful runs across all websites. `maxResults` is a ceiling; the Actor may return fewer records when searches yield fewer usable results or requests fail.
-
-The Actor is positioned at **$1.50 per 1,000 leads** in project materials. Marketplace pricing can change; use the live [Apify Store listing](https://apify.com/opility/b2b-leads-scraper) for current pricing and billing terms.
+This repository does not publish a verified throughput benchmark or guaranteed completion rate. `maxResults` is an upper bound; actual output depends on search coverage, source-site availability, request failures, and the selected inputs. Check the [Apify Store listing](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones) for current pricing and billing terms rather than relying on figures copied into project documentation.
 
 ## Operational factors
 
