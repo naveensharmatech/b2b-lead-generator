@@ -21,26 +21,27 @@
             "fields": [
               "title",
               "category",
+              "location",
               "phone",
               "email",
+              "allEmails",
               "website",
-              "address",
-              "rating",
-              "reviewsCount",
-              "socialLinks"
+              "socialLinks",
+              "scrapedAt"
             ]
           },
           "display": {
             "component": "table",
             "properties": {
-              "title": { "label": "Company Name" },
-              "category": { "label": "Category" },
-              "phone": { "label": "Phone Number" },
-              "email": { "label": "Email Address" },
-              "website": { "label": "Website" },
-              "address": { "label": "Address" },
-              "rating": { "label": "Rating" },
-              "reviewsCount": { "label": "Reviews" }
+              "title": { "label": "Search Result Title" },
+              "category": { "label": "Search Term" },
+              "location": { "label": "Requested Location" },
+              "phone": { "label": "Phone-like Text" },
+              "email": { "label": "Email-like Text" },
+              "allEmails": { "label": "All Email-like Strings" },
+              "website": { "label": "Result URL" },
+              "socialLinks": { "label": "Social Links" },
+              "scrapedAt": { "label": "Record Created" }
             }
           }
         }
