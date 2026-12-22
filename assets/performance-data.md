@@ -1,12 +1,6 @@
 # Performance data and measurement notes
 
-## Project-reported figures
-
-| Metric | Reported value | Interpretation |
-| --- | --- | --- |
-| Leads processed | 1,500+ | Cumulative project-reported count; no run log or benchmark dataset is included here for independent verification. |
-| Automation rate | 100% | Project-reported automation of the Actor workflow, not a guarantee of successful requests, record completeness, or contact verification. |
-| Positioned Actor usage price | $1.50 / 1,000 leads | Pricing statement in project materials; confirm the current price and billing model on Apify Store. |
+No measured performance benchmark is published in this repository. Do not infer throughput, completion rate, contact coverage, or savings from the workflow design alone.
 
 ## Runtime behavior to account for
 
@@ -17,4 +11,6 @@
 
 ## How to publish a reproducible benchmark
 
-Record the Apify run ID, date/time, input terms and location, requested maximum, returned item count, elapsed time, and record completeness counts. Preserve the anonymized or permissioned run evidence alongside any future benchmark claim. Measure contact verification and deliverability separately because the Actor does not perform those checks.
+Record the Apify run ID, date/time, input terms and location, requested maximum, returned item count, elapsed time, and record completeness counts. Preserve anonymized or permissioned run evidence alongside any future benchmark claim. Measure contact verification and deliverability separately because the Actor does not perform those checks.
+
+Check the [Apify Store listing](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones) for current pricing and billing terms.
