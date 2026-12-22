@@ -49,6 +49,16 @@ Each record can include the search-result title, search term, requested location
 
 Apify SDK · Crawlee `CheerioCrawler` · Node.js · JavaScript ES modules · Cheerio · `got-scraping`
 
+## Documentation
+
+- [Architecture and crawling strategy](docs/ARCHITECTURE.md)
+- [Input and output reference](docs/API-REFERENCE.md)
+- [Setup and Apify deployment](docs/SETUP.md)
+- [Business category examples](docs/CATEGORIES.md)
+- [Performance measurement guidance](docs/PERFORMANCE.md)
+- [Use cases](examples/use-cases.md)
+- [Synthetic input and output examples](examples/)
+
 ## Responsible use
 
 Use only where permitted by applicable law, source-site terms, and platform policies. Publicly visible business contact information is not consent to unsolicited marketing. Apply appropriate review, suppression, and opt-out processes before outreach.
