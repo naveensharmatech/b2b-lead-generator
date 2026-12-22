@@ -8,8 +8,8 @@
     "templateId": "project_cheerio_crawler_javascript"
   },
   "dockerfile": "./Dockerfile",
-  "input": "./.actor/input_schema.json",
-  "output": "./.actor/output_schema.json",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
   "storages": {
     "dataset": {
       "actorSpecification": 1,
