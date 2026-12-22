@@ -2,12 +2,12 @@
 
 Automate the discovery of local and B2B businesses from web search results, then optionally visit each business website to collect publicly listed email addresses and social profile links. The Apify Actor accepts business search terms and a location, and writes structured records to an Apify dataset.
 
-[![Apify Actor](https://img.shields.io/badge/Apify-Actor-orange?logo=apify)](https://apify.com/opility/b2b-leads-scraper)
+[![Apify Actor](https://img.shields.io/badge/Apify-Actor-orange?logo=apify)](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones)
 [![Node.js](https://img.shields.io/badge/Node.js-20-green?logo=node.js)](https://nodejs.org/)
 [![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/licenses/ISC)
 
-**Try the live Actor:** [opility/b2b-leads-scraper](https://apify.com/opility/b2b-leads-scraper)  
-**Published price positioning:** $1.50 per 1,000 leads. Check the live Store page for current pricing and billing details.
+**Try the live Actor:** [opility/b2b-leads-scraper](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones)  
+See the Apify Store page for current pricing and billing details.
 
 ## At a glance
 
@@ -15,10 +15,6 @@ Automate the discovery of local and B2B businesses from web search results, then
 - Collect business names, result snippets, websites, and phone numbers when present in search snippets.
 - Optionally scan the result website URL for email addresses and links to LinkedIn, Facebook, X/Twitter, and Instagram.
 - Save records to the default Apify dataset for download and downstream processing.
-
-### Project-reported results
-
-The project reports **1,500+ leads processed** and a **100% automation rate**. These are project-reported figures, not independently audited benchmarks published with run logs. “100% automation” describes the automated Actor workflow; it does not mean every record contains an email, every contact is verified, or every run returns the requested number of results. See [Performance](docs/PERFORMANCE.md) for scope and measurement guidance.
 
 ## Technology
 
@@ -32,7 +28,7 @@ Designed for SaaS teams, lead-generation agencies, and data teams that need a re
 
 ## Quick start
 
-1. Open the [live Apify Actor](https://apify.com/opility/b2b-leads-scraper).
+1. Open the [live Apify Actor](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones).
 2. Provide search terms and a target location. Optionally set the lead limit and website extraction options.
 3. Run the Actor and review the output dataset before using it.
 
@@ -52,11 +48,9 @@ Example input:
 
 More details: [Setup](docs/SETUP.md), [API reference](docs/API-REFERENCE.md), and [example files](examples/).
 
-## Pricing and practical ROI
+## Pricing
 
-At the advertised rate of $1.50 per 1,000 leads, 10,000 leads would cost **$15 in Actor usage** before any applicable platform charges, taxes, or other services. This is a simple usage-cost illustration, not a savings guarantee; compare current Store pricing and assess the quality and relevance of returned records for your own workflow.
-
-This tool is an alternative workflow for business discovery—not a like-for-like replacement for Apollo, ZoomInfo, or Lusha. It does not provide a licensed contact database, verified decision-maker identities, or guaranteed email deliverability.
+Pricing is set on the [Apify Store listing](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones); check there for the current rate and billing details before running large jobs. This tool is a workflow for business discovery — it does not provide a licensed contact database, verified decision-maker identities, or guaranteed email deliverability, so review records before outreach.
 
 ## How it works
 
@@ -73,9 +67,9 @@ To run with Apify's local Actor tooling, install/use the Apify CLI and run `npx 
 
 ## Project and contact
 
-Built by **Naveen Sharma**, Data Extraction Specialist, with a focus on Apify Actors, web scraping, and ETL architecture.
+Built by **Naveen Sharma**, AI Automation & Integration Engineer, founder of [Opility](https://opility.com).
 
-The project is published under the **Opility** brand. For Actor usage, support, and current product information, use the [Apify Store listing](https://apify.com/opility/b2b-leads-scraper).
+The project is published under the **Opility** brand. For Actor usage, support, and current product information, use the [Apify Store listing](https://apify.com/opility/b2b-leads-scraper-1-5-1k-leads-emails-phones).
 
 ## Documentation
 
@@ -83,8 +77,5 @@ The project is published under the **Opility** brand. For Actor usage, support, 
 - [Local setup and Apify deployment](docs/SETUP.md)
 - [Business categories](docs/CATEGORIES.md)
 - [Input and output reference](docs/API-REFERENCE.md)
-- [Performance and optimization](docs/PERFORMANCE.md)
 - [Examples](examples/)
 - [Category examples](assets/category-examples.md)
-- [Performance data notes](assets/performance-data.md)
-- [Comparison and positioning](assets/comparison.md)
