@@ -1,21 +1,30 @@
 # Security Policy
 
-## Supported Versions
+## Scope
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+The current `main` branch is the maintained source for this project. The Apify
+Actor's availability and supported runtime are governed by the published Actor
+configuration and Apify platform; this repository does not promise an uptime or
+response-time SLA.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Please report suspected vulnerabilities privately through the contact route at
+https://opility.com/ or https://naveensharma.net/. Include the affected file or
+component, impact, and reproducible steps. Do not open a public issue for an
+unfixed security vulnerability.
 
-Use this section to tell people how to report a vulnerability.
+Never include API keys, tokens, passwords, customer data, or personal
+information in a report.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+## Secrets and data handling
+
+- Never commit real credentials, `.env` files, private keys, or customer lead
+  exports.
+- Use Apify platform secret/environment settings for real credentials.
+- Keep example configuration values synthetic and clearly labelled.
+- Collect and process only publicly available business information that is
+  appropriate for the intended purpose; users are responsible for applicable
+  privacy, marketing, and data-protection requirements.
+- If a credential is committed, treat it as compromised and rotate it at the
+  provider before removing it from source history.
