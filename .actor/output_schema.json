@@ -1,7 +1,7 @@
 {
   "actorOutputSchemaVersion": 1,
   "title": "B2B Lead Generator Output Schema",
-  "description": "Output schema defining the dataset containing extracted company leads, phone numbers, verified emails, and social profiles.",
+  "description": "Output schema exposing the default dataset of search-result records, including unverified phone-like text, email-like strings, and social profile links.",
   "properties": {
     "dataset": {
       "type": "string",
