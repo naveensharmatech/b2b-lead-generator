@@ -22,7 +22,7 @@
   "license": "ISC",
   "dependencies": {
     "apify": "^3.2.5",
-    "crawlee": "^3.11.0",
+    "crawlee": "^3.18.4",
     "cheerio": "^1.0.0-rc.12",
     "got-scraping": "^4.0.0"
   }
